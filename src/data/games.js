@@ -43,6 +43,8 @@ export const SORT_OPTIONS = [
 
 // ─── GAME CATALOGUE ────────────────────────────────────────────────────────────
 
+const BASE = import.meta.env.BASE_URL || '/';
+
 export const GAMES = [
 
   // ── FLAGSHIP 3D BROWSER GAME ───────────────────────────────────────────────
@@ -64,8 +66,8 @@ export const GAMES = [
     secondaryAccent: '#8b5cf6',
     artStyle: 'velocity',
     media: {
-      banner: '/images/games/aether-drift-micro.jpg',
-      cover: '/images/games/aether-drift-micro.jpg',
+      banner: `${BASE}images/games/aether-drift-micro.jpg`,
+      cover: `${BASE}images/games/aether-drift-micro.jpg`,
       source: 'GAMEHUB Engine Lab',
       license: 'Original GAMEHUB 3D Build (MIT)',
     },
@@ -109,8 +111,8 @@ export const GAMES = [
     secondaryAccent: '#8b5cf6',
     artStyle: 'velocity',
     media: {
-      banner: '/images/games/aether-drift-micro.jpg',
-      cover: '/images/games/aether-drift-micro.jpg',
+      banner: `${BASE}images/games/aether-drift-micro.jpg`,
+      cover: `${BASE}images/games/aether-drift-micro.jpg`,
       source: 'GAMEHUB Originals',
       license: 'Original GAMEHUB Asset (MIT)',
     },
@@ -145,8 +147,8 @@ export const GAMES = [
     secondaryAccent: '#0070f3',
     artStyle: 'orbital',
     media: {
-      banner: '/images/games/void-runner.jpg',
-      cover: '/images/games/void-runner.jpg',
+      banner: `${BASE}images/games/void-runner.jpg`,
+      cover: `${BASE}images/games/void-runner.jpg`,
       source: 'GAMEHUB Originals',
       license: 'Original GAMEHUB Asset (MIT)',
     },
@@ -181,8 +183,8 @@ export const GAMES = [
     secondaryAccent: '#00f0ff',
     artStyle: 'horizon',
     media: {
-      banner: '/images/games/orbital-breaker.jpg',
-      cover: '/images/games/orbital-breaker.jpg',
+      banner: `${BASE}images/games/orbital-breaker.jpg`,
+      cover: `${BASE}images/games/orbital-breaker.jpg`,
       source: 'GAMEHUB Originals',
       license: 'Original GAMEHUB Asset (MIT)',
     },
@@ -217,8 +219,8 @@ export const GAMES = [
     secondaryAccent: '#f43f5e',
     artStyle: 'orbital',
     media: {
-      banner: '/images/games/starlight-vanguard.jpg',
-      cover: '/images/games/starlight-vanguard.jpg',
+      banner: `${BASE}images/games/starlight-vanguard.jpg`,
+      cover: `${BASE}images/games/starlight-vanguard.jpg`,
       source: 'GAMEHUB Originals',
       license: 'Original GAMEHUB Asset (MIT)',
     },
@@ -257,8 +259,8 @@ export const GAMES = [
     secondaryAccent: '#0070f3',
     artStyle: 'orbital',
     media: {
-      banner: '/images/games/void-runner.jpg',
-      cover: '/images/games/void-runner.jpg',
+      banner: `${BASE}images/games/void-runner.jpg`,
+      cover: `${BASE}images/games/void-runner.jpg`,
       source: 'GAMEHUB Originals',
       license: 'Original GAMEHUB Asset (MIT)',
     },
@@ -369,8 +371,8 @@ export const GAMES = [
     secondaryAccent: '#8b5cf6',
     artStyle: 'horizon',
     media: {
-      banner: '/images/games/2048.jpg',
-      cover: '/images/games/2048.jpg',
+      banner: `${BASE}images/games/2048.jpg`,
+      cover: `${BASE}images/games/2048.jpg`,
       source: 'GAMEHUB Originals',
       license: 'Original GAMEHUB Asset (MIT)',
     },
@@ -821,8 +823,8 @@ export const GAMES = [
     secondaryAccent: '#0070f3',
     artStyle: 'orbital',
     media: {
-      banner: '/images/games/void-runner.jpg',
-      cover: '/images/games/void-runner.jpg',
+      banner: `${BASE}images/games/void-runner.jpg`,
+      cover: `${BASE}images/games/void-runner.jpg`,
       source: 'GAMEHUB Originals',
       license: 'Original GAMEHUB Asset (MIT)',
     },
