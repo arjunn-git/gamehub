@@ -8,7 +8,6 @@ import {
   RefreshCw,
   Keyboard,
   Globe,
-  AlertTriangle,
   LogOut,
   ArrowUpRight,
 } from 'lucide-react';
@@ -20,24 +19,20 @@ import { recordRecentlyPlayed } from '../services/libraryService';
 
 /**
  * Browser Game Launch Page.
- * Supports both native embedded HTML5 Canvas games (lazy-loaded) and
- * sandboxed external HTML5 game URLs with fullscreen, instructions,
- * Exit Game, and related games below the viewport.
+ * Runs built-in games with fullscreen and restart controls, and links
+ * directly to the publishers of external browser games.
  */
 export function BrowserGamePage() {
   const { gameId } = useParams();
   const navigate = useNavigate();
   const game = getGameById(gameId);
 
-  const iframeRef = useRef(null);
   const containerRef = useRef(null);
 
-  const [loaded, setLoaded] = useState(false);
-  const [blocked, setBlocked] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [sessionKey, setSessionKey] = useState(0);
 
-  const EmbeddedComponent = EMBEDDED_GAMES[gameId] ?? null;
+  const EmbeddedComponent = Object.hasOwn(EMBEDDED_GAMES, gameId) ? EMBEDDED_GAMES[gameId] : null;
   const isEmbedded = game?.launchType === 'embedded' && EmbeddedComponent;
 
   useEffect(() => {
@@ -50,10 +45,8 @@ export function BrowserGamePage() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
-    if (user?.id && gameId) {
-      recordRecentlyPlayed(user.id, gameId).catch(() => {});
-    }
-  }, [gameId, user?.id]);
+    if (isEmbedded) recordRecentlyPlayed(user?.id, gameId).catch(() => {});
+  }, [gameId, isEmbedded, user?.id]);
 
   if (!game) {
     return (
@@ -101,16 +94,6 @@ export function BrowserGamePage() {
     }
   };
 
-  const reloadGame = () => {
-    setLoaded(false);
-    setBlocked(false);
-    setSessionKey((k) => k + 1);
-    if (iframeRef.current) {
-      // eslint-disable-next-line no-self-assign
-      iframeRef.current.src = iframeRef.current.src;
-    }
-  };
-
   const relatedGames = GAMES.filter(
     (g) => g.id !== game.id && g.platforms.includes('browser') && g.status === 'available'
   ).slice(0, 3);
@@ -142,15 +125,15 @@ export function BrowserGamePage() {
         </div>
 
         <div className="flex items-center gap-2">
-          <button
+          {isEmbedded && <button
             type="button"
-            onClick={reloadGame}
+            onClick={() => setSessionKey((key) => key + 1)}
             className="flex items-center justify-center w-8 h-8 rounded-full bg-white/[0.06] border border-white/10 text-hub-200 hover:text-white transition-colors"
             aria-label="Restart game"
             title="Restart"
           >
             <RefreshCw className="w-3.5 h-3.5" />
-          </button>
+          </button>}
 
           {!isEmbedded && game.browserLaunchUrl && (
             <a
@@ -158,6 +141,7 @@ export function BrowserGamePage() {
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center w-8 h-8 rounded-full bg-white/[0.06] border border-white/10 text-hub-200 hover:text-white transition-colors"
+              onClick={() => recordRecentlyPlayed(user?.id, game.id).catch(() => {})}
               aria-label="Open in new tab"
               title="Open in new tab"
             >
@@ -180,7 +164,7 @@ export function BrowserGamePage() {
       <div
         ref={containerRef}
         className="relative w-full bg-hub-950 border-b border-white/[0.08]"
-        style={{ height: 'min(78vh, 720px)', minHeight: '460px' }}
+        style={{ height: 'min(78vh, 720px)', minHeight: 'min(460px, 82svh)' }}
       >
         {isEmbedded ? (
           <Suspense
@@ -196,51 +180,24 @@ export function BrowserGamePage() {
             <EmbeddedComponent key={sessionKey} />
           </Suspense>
         ) : (
-          <>
-            {!loaded && !blocked && (
-              <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-5 bg-hub-950">
-                <div className="relative w-28 h-28 rounded-2xl overflow-hidden border border-white/10">
-                  <GameArtBackdrop game={game} animate={false} />
-                </div>
-                <p className="font-mono text-xs uppercase tracking-widest text-electric-cyan">
-                  Loading {game.shortTitle}...
-                </p>
-              </div>
-            )}
-
-            {blocked ? (
-              <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-5 bg-hub-950 px-6 text-center">
-                <AlertTriangle className="w-12 h-12 text-amber-400" />
-                <div className="max-w-md space-y-2">
-                  <h2 className="font-display font-bold text-xl text-white">
-                    Iframe Embedding Restricted
-                  </h2>
-                  <p className="text-sm text-hub-300">
-                    {game.title} restricts iframe embedding. Launch it directly in a new tab below.
-                  </p>
-                </div>
+          <div className="absolute inset-0 flex items-center justify-center overflow-hidden p-5">
+            <GameArtBackdrop game={game} animate={false} />
+            <div className="relative max-w-md rounded-2xl border border-white/15 bg-hub-950/95 p-6 text-center space-y-4">
+              <h1 className="font-display text-2xl font-bold">{game.title}</h1>
+              <p className="text-hub-300">This game runs on {game.publisher}’s website.</p>
+              {game.browserLaunchUrl && (
                 <a
                   href={game.browserLaunchUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-hub-950 font-sans text-xs font-bold tracking-wider uppercase hover:bg-electric-cyan"
+                  onClick={() => recordRecentlyPlayed(user?.id, game.id).catch(() => {})}
+                  className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-hub-950 hover:bg-electric-cyan"
                 >
-                  <ExternalLink className="w-4 h-4" /> Open in New Tab
+                  Play on official site <ExternalLink size={16} />
                 </a>
-              </div>
-            ) : (
-              <iframe
-                ref={iframeRef}
-                src={game.browserLaunchUrl}
-                title={game.title}
-                className="w-full h-full border-0"
-                allow="fullscreen; gamepad"
-                sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-popups"
-                onLoad={() => setLoaded(true)}
-                onError={() => setBlocked(true)}
-              />
-            )}
-          </>
+              )}
+            </div>
+          </div>
         )}
       </div>
 

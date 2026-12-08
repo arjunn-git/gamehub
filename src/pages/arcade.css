@@ -1,0 +1,57 @@
+.arcade-home {
+  --arcade-accent: #b4fe65;
+  background: #0b0d12;
+  color: #f6f8fd;
+}
+.arcade-shell { width: min(100% - 3rem, 1280px); margin-inline: auto; }
+.arcade-hero { position: relative; isolation: isolate; display: grid; align-items: end; min-height: min(710px, 88svh); overflow: hidden; }
+.arcade-hero-art, .arcade-hero::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+.arcade-hero-art { z-index: -2; object-fit: cover; object-position: 66% center; animation: arcade-drift 16s ease-in-out infinite alternate; }
+.arcade-hero::after { content: ''; z-index: -1; background: linear-gradient(90deg, #0b0d12 2%, #0b0d12e6 28%, #0b0d1220 88%), linear-gradient(0deg, #0b0d12 0%, transparent 42%); }
+.arcade-hero-content { padding-block: 8rem 4.5rem; animation: arcade-enter 650ms ease-out both; }
+.arcade-kicker { color: var(--arcade-accent); display: flex; align-items: center; gap: 0.6rem; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.15em; }
+.arcade-hero h1 { font: 900 clamp(3.6rem, 9vw, 8rem)/0.92 var(--font-display, sans-serif); letter-spacing: -0.07em; margin: 1rem 0; }
+.arcade-hero h1 em { color: var(--arcade-accent); font-style: normal; }
+.arcade-hero-content > p:not(.arcade-kicker) { max-width: 32rem; color: #d1d8e6; font-size: 1.08rem; line-height: 1.6; }
+.arcade-actions { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.arcade-primary, .arcade-secondary { display: inline-flex; align-items: center; gap: .55rem; border-radius: .55rem; padding: .8rem 1rem; font-weight: 800; transition: transform 180ms, background 180ms; }
+.arcade-primary { background: var(--arcade-accent); color: #10170c; }
+.arcade-secondary { border: 1px solid #ffffff55; background: #101318ba; }
+.arcade-primary:hover, .arcade-secondary:hover { transform: translateY(-3px); }
+.arcade-section { padding-block: 1rem 3rem; }
+.arcade-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.arcade-section-heading h2 { font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 900; letter-spacing: -.045em; }
+.arcade-section-heading a { display: inline-flex; align-items: center; gap: .5rem; padding-block: .55rem; color: #d1d8e6; }
+.arcade-grid, .arcade-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.arcade-card { position: relative; isolation: isolate; display: flex; align-items: end; aspect-ratio: 16/10; min-height: 145px; overflow: hidden; background: #1a202b; border: 1px solid #ffffff22; border-radius: .8rem; transition: transform 220ms, border-color 220ms; }
+.arcade-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 420ms; }
+.arcade-card::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, #0b0d12 1%, #0b0d1290 35%, transparent 75%); }
+.arcade-card:hover, .arcade-card:focus-visible { transform: translateY(-4px); border-color: var(--game-accent); }
+.arcade-card:hover img, .arcade-card:focus-visible img { transform: scale(1.07); }
+.arcade-card-label { padding: 1rem; width: 100%; display: flex; align-items: end; justify-content: space-between; gap: .5rem; }
+.arcade-card-label p { font-size: .72rem; color: #d1d8e6; }
+.arcade-card-label h3 { font-weight: 850; font-size: clamp(1rem, 2vw, 1.4rem); }
+.arcade-card-label svg { flex: none; color: var(--game-accent); }
+.arcade-modes { padding-bottom: 4rem; }
+.arcade-modes a { position: relative; display: block; border-radius: .8rem; background: #141820; border: 1px solid #ffffff22; padding: 1.2rem 2.8rem 1.2rem 1.2rem; transition: border-color 200ms, background 200ms; }
+.arcade-modes a:hover { border-color: var(--arcade-accent); background: #1a212b; }
+.arcade-modes h2 { font-weight: 850; font-size: 1.16rem; margin-block: .55rem .2rem; }
+.arcade-modes p { color: #bbc6d5; font-size: .9rem; }
+.arcade-modes svg { color: var(--arcade-accent); }
+.arcade-mode-arrow { position: absolute; top: 1.3rem; right: 1rem; }
+@keyframes arcade-enter { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes arcade-drift { from { transform: scale(1); } to { transform: scale(1.08) translateX(-1%); } }
+@media (max-width: 760px) {
+  .arcade-shell { width: min(100% - 2rem, 1280px); }
+  .arcade-hero { min-height: 600px; }
+  .arcade-hero::after { background: linear-gradient(0deg, #0b0d12 5%, #0b0d12df 36%, #0b0d1228 100%); }
+  .arcade-hero-content { padding-bottom: 2.5rem; }
+  .arcade-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+  .arcade-modes { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arcade-home *, .arcade-home *::before, .arcade-home *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
