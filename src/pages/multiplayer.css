@@ -1,0 +1,55 @@
+.pulse-arena {
+  min-height: 100svh;
+  padding-block: clamp(7rem, 13vw, 10rem) 4rem;
+  background:
+    radial-gradient(ellipse at 75% 28%, #24364a 0, transparent 40%),
+    radial-gradient(ellipse at 10% 55%, #293324 0, transparent 42%),
+    #0b0d12;
+}
+.pulse-layout { display: grid; align-items: center; grid-template-columns: 1fr minmax(350px, 510px); gap: clamp(2rem, 7vw, 6rem); }
+.pulse-intro { animation: arcade-enter 450ms ease-out both; }
+.pulse-intro h1 { font: 900 clamp(4rem, 9vw, 8rem)/.95 var(--font-display, sans-serif); letter-spacing: -.08em; margin-block: .65rem 1rem; }
+.pulse-intro h1 em { color: var(--arcade-accent); font-style: normal; }
+.pulse-intro > p:nth-of-type(2) { max-width: 28rem; color: #d1d8e6; font-size: 1.1rem; line-height: 1.6; }
+.pulse-intro .pulse-tag { margin-top: 1.45rem; }
+.pulse-room { min-width: 0; }
+.pulse-panel { background: #141922; border: 1px solid #ffffff26; border-radius: 1.2rem; padding: clamp(1rem, 4vw, 1.8rem); box-shadow: 0 1.5rem 5rem #0005; animation: arcade-enter 300ms ease-out both; }
+.pulse-panel h2 { font-size: clamp(1.55rem, 3.5vw, 2.1rem); font-weight: 850; letter-spacing: -.035em; }
+.pulse-panel > p { color: #c3ccda; margin-block: .4rem 1rem; }
+.pulse-panel .arcade-primary, .pulse-panel .arcade-secondary { min-height: 44px; justify-content: center; }
+.pulse-panel .arcade-primary:disabled { opacity: .65; transform: none; }
+.pulse-join { margin-top: 1.6rem; padding-top: 1.25rem; border-top: 1px solid #ffffff26; }
+.pulse-join label { display: block; margin-bottom: .6rem; font-weight: 750; }
+.pulse-join > div, .pulse-invite { display: grid; gap: .65rem; grid-template-columns: minmax(0, 1fr) auto; }
+.pulse-panel input { min-width: 0; padding: .7rem .75rem; border: 1px solid #ffffff33; border-radius: .55rem; background: #0b0d12; color: #f6f8fd; }
+.pulse-panel input::placeholder { color: #a8b4c5; }
+.pulse-panel .pulse-error { margin-block: .65rem; color: #fda4af; }
+.pulse-panel .pulse-hint { font-size: .88rem; text-align: center; margin-bottom: 0; }
+.pulse-tag { display: flex; align-items: center; gap: .55rem; font-size: .84rem; font-weight: 750; color: #d1d8e6; }
+.pulse-dot { display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; background: var(--arcade-accent); box-shadow: 0 0 .75rem #b4fe6570; }
+.pulse-spinner { color: var(--arcade-accent); animation: spin .85s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.pulse-leave { display: block; margin: 1rem auto 0; padding: .55rem 1rem; color: #d1d8e6; text-decoration: underline; text-underline-offset: .2em; }
+.pulse-match-head { text-align: center; margin-bottom: .75rem; }
+.pulse-match-head .pulse-tag { justify-content: center; }
+.pulse-score { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin-bottom: .85rem; }
+.pulse-seat { display: flex; align-items: center; gap: .5rem; padding: .5rem .7rem; border-radius: .55rem; background: #0b0f16; }
+.pulse-seat strong { margin-left: auto; color: var(--player-color); font-variant-numeric: tabular-nums; }
+.pulse-seat svg { flex: none; color: var(--player-color); }
+.pulse-arena [data-player="1"] { --player-color: #b4fe65; }
+.pulse-arena [data-player="2"] { --player-color: #75dcff; }
+.pulse-board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.28rem, 1vw, .5rem); }
+.pulse-cell { display: grid; place-items: center; aspect-ratio: 1; border: 1px solid #ffffff22; border-radius: .55rem; background: #1e2633; color: var(--player-color); transition: background 180ms, border-color 180ms; }
+.pulse-cell[data-player] { background: #10151e; }
+.pulse-cell:not(:disabled):hover, .pulse-cell:focus-visible { background: #39485b; border-color: #ffffff70; }
+.pulse-cell[data-win] { border-color: var(--player-color); background: color-mix(in srgb, var(--player-color) 20%, #10151e); }
+.pulse-cell svg { animation: pulse-mark 180ms ease-out both; }
+@keyframes pulse-mark { from { opacity: .3; transform: scale(.5); } to { opacity: 1; transform: scale(1); } }
+.pulse-rematch { display: flex; margin: 1rem auto 0; }
+@media (max-width: 780px) {
+  .pulse-layout { grid-template-columns: minmax(0, 1fr); max-width: 520px; }
+  .pulse-intro h1 { font-size: clamp(3.6rem, 15vw, 5.8rem); }
+}
+@media (max-width: 410px) {
+  .pulse-join > div, .pulse-invite { grid-template-columns: minmax(0, 1fr); }
+}
