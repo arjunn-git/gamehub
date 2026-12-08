@@ -15,7 +15,7 @@ import {
   Clock,
   ShieldCheck,
 } from 'lucide-react';
-import { getGameById } from '../data/games';
+import { getGameById, PLATFORMS } from '../data/games';
 import { GameArtBackdrop } from '../components/game/GameArtBackdrop';
 import { DownloadConfirmDialog } from '../components/game/DownloadConfirmDialog';
 import { SEOHead } from '../components/seo/SEOHead';
@@ -201,7 +201,7 @@ export function GameDetailPage() {
               pc: { label: '⬇ PC', cls: 'text-sky-300 border-sky-300/30 bg-sky-300/[0.07]' },
               cloud: { label: '☁ Cloud', cls: 'text-electric-violet border-electric-violet/30 bg-electric-violet/[0.07]' },
             };
-            const { label, cls } = map[p] ?? { label: p, cls: 'text-hub-200 border-white/15' };
+            const { label, cls } = map[p] ?? { label: PLATFORMS.find(({ id }) => id === p)?.label ?? p, cls: 'text-hub-200 border-white/15' };
             return (
               <span key={p} className={`text-xs font-sans font-semibold px-3 py-1 rounded-full border tracking-wider uppercase ${cls}`}>
                 {label}
@@ -281,6 +281,18 @@ export function GameDetailPage() {
                   <Globe className="w-4 h-4" /> Play in Browser
                 </Link>
               )}
+
+              {game.storeLinks?.map(({ label, url }) => (
+                <a
+                  key={url}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white/10 border border-white/20 text-xs font-bold uppercase hover:bg-white/20 transition-colors"
+                >
+                  {label} <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              ))}
 
               <FavoriteGameButton key={game.id} gameId={game.id} />
 

@@ -32,7 +32,7 @@ function PlatformPill({ platform }) {
     pc: { label: 'PC', color: 'text-sky-300 border-sky-300/30 bg-sky-300/[0.07]' },
     cloud: { label: 'Cloud', color: 'text-electric-violet border-electric-violet/30 bg-electric-violet/[0.07]' },
   };
-  const { label, color } = map[platform] ?? { label: platform, color: 'text-hub-200 border-white/15' };
+  const { label, color } = map[platform] ?? { label: PLATFORMS.find(({ id }) => id === platform)?.label ?? platform, color: 'text-hub-200 border-white/15' };
   return (
     <span className={`text-[10px] font-sans font-medium px-2 py-0.5 rounded-full border ${color}`}>
       {label}
@@ -257,7 +257,7 @@ export function GamesPage() {
             ALL TITLES.
           </h1>
           <p className="mt-4 text-sm sm:text-lg text-hub-300 font-sans font-light max-w-2xl">
-            Play in your browser, find official PC downloads, or stream through a cloud gaming provider.
+            Play browser games and find official stores for PC and console releases.
           </p>
         </div>
       </div>

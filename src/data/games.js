@@ -1,3 +1,5 @@
+import { PUBLISHED_GAMES } from './publishedGames';
+
 /**
  * GAMEHUB Master Game Catalogue
  * ─────────────────────────────
@@ -32,6 +34,8 @@ export const PLATFORMS = [
   { id: 'browser', label: 'Browser'       },
   { id: 'pc',      label: 'PC Download'   },
   { id: 'cloud',   label: 'Cloud Gaming'  },
+  { id: 'ps5', label: 'PlayStation 5' },
+  { id: 'xbox-series', label: 'Xbox Series X|S' },
 ];
 
 export const SORT_OPTIONS = [
@@ -805,6 +809,8 @@ export const GAMES = [
 
     cloudInfo: null,
   },
+
+  ...PUBLISHED_GAMES,
 
   // ── CONCEPT / COMING-SOON CLOUD TITLES ─────────────────────────────────────
 
