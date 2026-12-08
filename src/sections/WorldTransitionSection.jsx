@@ -14,6 +14,10 @@ export function WorldTransitionSection({ scrollProgressRef }) {
   useGSAPAnimation((_ctx, isReducedMotion) => {
     const el = containerRef.current;
     if (!el) return;
+    if (isReducedMotion) {
+      scrollProgressRef.current = 0;
+      return;
+    }
 
     gsap.to(scrollProgressRef, {
       current: 1,
@@ -22,11 +26,10 @@ export function WorldTransitionSection({ scrollProgressRef }) {
         trigger: el,
         start: 'top bottom',
         end: 'bottom bottom',
-        scrub: isReducedMotion ? false : 1.1,
+        scrub: 1.1,
       },
     });
 
-    if (isReducedMotion) return;
 
     gsap.fromTo(
       '.world-beat-1',

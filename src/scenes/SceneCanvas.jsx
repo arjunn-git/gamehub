@@ -6,7 +6,7 @@ import { Canvas } from '@react-three/fiber';
  * - Clamps DPR aggressively on mobile viewports to prevent GPU thermal throttling.
  * - High-performance power preference and clean alpha compositing.
  */
-export function SceneCanvas({ children, className = '', camera = { position: [0, 0, 5], fov: 45 } }) {
+export function SceneCanvas({ children, className = '', camera = { position: [0, 0, 5], fov: 45 }, frameloop = 'always', onCreated }) {
   const dpr = useMemo(() => {
     if (typeof window === 'undefined') return [1, 1.5];
     const isMobile = window.innerWidth < 768;
@@ -18,6 +18,8 @@ export function SceneCanvas({ children, className = '', camera = { position: [0,
     <div className={`relative w-full h-full ${className}`}>
       <Canvas
         camera={camera}
+        frameloop={frameloop}
+        onCreated={onCreated}
         dpr={dpr}
         gl={{
           antialias: true,

@@ -434,7 +434,10 @@ export function UniverseScene({ scrollProgressRef }) {
 
   return (
     <div aria-hidden="true" className="fixed inset-0 z-0 pointer-events-none">
-      <SceneCanvas camera={{ position: [0, 1.6, isMobile ? 12.5 : 10], fov: isMobile ? 58 : 50 }}>
+      <SceneCanvas
+        camera={{ position: [0, 1.6, isMobile ? 12.5 : 10], fov: isMobile ? 58 : 50 }}
+        frameloop={isReducedMotion ? 'demand' : 'always'}
+      >
         <UniverseRig
           scrollProgressRef={scrollProgressRef}
           isReducedMotion={isReducedMotion}
