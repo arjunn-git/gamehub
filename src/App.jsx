@@ -18,7 +18,7 @@ import { CategoryLandingPage } from './pages/CategoryLandingPage';
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Routes>
           {/* Browser game launch — full-screen, no shared layout chrome */}
           <Route path="/play/:gameId" element={<BrowserGamePage />} />
