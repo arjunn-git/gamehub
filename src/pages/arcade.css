@@ -6,11 +6,12 @@
 .arcade-shell { width: min(100% - 3rem, 1280px); margin-inline: auto; }
 .arcade-hero { position: relative; isolation: isolate; display: grid; align-items: end; min-height: min(710px, 88svh); overflow: hidden; }
 .arcade-hero-art, .arcade-hero::after { position: absolute; inset: 0; width: 100%; height: 100%; }
-.arcade-hero-art { z-index: -2; object-fit: cover; object-position: 66% center; animation: arcade-drift 16s ease-in-out infinite alternate; }
+.arcade-hero-art { z-index: -2; object-fit: cover; object-position: 66% center; }
 .arcade-hero::after { content: ''; z-index: -1; background: linear-gradient(90deg, #0b0d12 2%, #0b0d12e6 28%, #0b0d1220 88%), linear-gradient(0deg, #0b0d12 0%, transparent 42%); }
-.arcade-hero-content { padding-block: 8rem 4.5rem; animation: arcade-enter 650ms ease-out both; }
+.arcade-hero-content { padding-block: 8rem 4.5rem; }
 .arcade-kicker { color: var(--arcade-accent); display: flex; align-items: center; gap: 0.6rem; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.15em; }
 .arcade-hero h1 { font: 900 clamp(3.6rem, 9vw, 8rem)/0.92 var(--font-display, sans-serif); letter-spacing: -0.07em; margin: 1rem 0; }
+.arcade-hero-line { display: block; }
 .arcade-hero h1 em { color: var(--arcade-accent); font-style: normal; }
 .arcade-hero-content > p:not(.arcade-kicker) { max-width: 32rem; color: #d1d8e6; font-size: 1.08rem; line-height: 1.6; }
 .arcade-actions { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
@@ -40,7 +41,7 @@
 .arcade-modes svg { color: var(--arcade-accent); }
 .arcade-mode-arrow { position: absolute; top: 1.3rem; right: 1rem; }
 @keyframes arcade-enter { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes arcade-drift { from { transform: scale(1); } to { transform: scale(1.08) translateX(-1%); } }
+.arcade-published { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 760px) {
   .arcade-shell { width: min(100% - 2rem, 1280px); }
   .arcade-hero { min-height: 600px; }

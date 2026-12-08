@@ -19,8 +19,8 @@ import { recordRecentlyPlayed } from '../services/libraryService';
 
 /**
  * Browser Game Launch Page.
- * Runs built-in games with fullscreen and restart controls, and links
- * directly to the publishers of external browser games.
+ * Runs built-in and supported publisher games with fullscreen and restart controls.
+ * Titles that require a separate tab link directly to their publishers.
  */
 export function BrowserGamePage() {
   const { gameId } = useParams();
@@ -33,7 +33,9 @@ export function BrowserGamePage() {
   const [sessionKey, setSessionKey] = useState(0);
 
   const EmbeddedComponent = Object.hasOwn(EMBEDDED_GAMES, gameId) ? EMBEDDED_GAMES[gameId] : null;
-  const isEmbedded = game?.launchType === 'embedded' && EmbeddedComponent;
+  const isEmbedded = game?.launchType === 'embedded' && Boolean(EmbeddedComponent);
+  const isPublisherEmbed = game?.launchType === 'publisher-embed';
+  const playsInPage = isEmbedded || isPublisherEmbed;
 
   useEffect(() => {
     const onFsChange = () => setIsFullscreen(!!document.fullscreenElement);
@@ -45,8 +47,8 @@ export function BrowserGamePage() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
-    if (isEmbedded) recordRecentlyPlayed(user?.id, gameId).catch(() => {});
-  }, [gameId, isEmbedded, user?.id]);
+    if (playsInPage) recordRecentlyPlayed(user?.id, gameId).catch(() => {});
+  }, [gameId, playsInPage, user?.id]);
 
   if (!game) {
     return (
@@ -125,7 +127,7 @@ export function BrowserGamePage() {
         </div>
 
         <div className="flex items-center gap-2">
-          {isEmbedded && <button
+          {playsInPage && <button
             type="button"
             onClick={() => setSessionKey((key) => key + 1)}
             className="flex items-center justify-center w-8 h-8 rounded-full bg-white/[0.06] border border-white/10 text-hub-200 hover:text-white transition-colors"
@@ -149,14 +151,14 @@ export function BrowserGamePage() {
             </a>
           )}
 
-          <button
+          {playsInPage && <button
             type="button"
             onClick={toggleFullscreen}
             className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-electric-cyan/10 border border-electric-cyan/30 text-electric-cyan text-xs font-sans font-semibold tracking-wider uppercase hover:bg-electric-cyan/20 transition-colors"
           >
             {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
             <span>{isFullscreen ? 'Exit FS' : 'Fullscreen'}</span>
-          </button>
+          </button>}
         </div>
       </header>
 
@@ -179,6 +181,15 @@ export function BrowserGamePage() {
           >
             <EmbeddedComponent key={sessionKey} />
           </Suspense>
+        ) : isPublisherEmbed ? (
+          <iframe
+            key={sessionKey}
+            title={`Play ${game.shortTitle}`}
+            src={game.browserLaunchUrl}
+            className="w-full h-full border-0"
+            sandbox="allow-scripts allow-same-origin allow-pointer-lock"
+            allow="fullscreen; gamepad"
+          />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center overflow-hidden p-5">
             <GameArtBackdrop game={game} animate={false} />
