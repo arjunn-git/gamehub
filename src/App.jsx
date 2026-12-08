@@ -53,11 +53,7 @@ export default function App() {
                   />
                   <Route
                     path="library"
-                    element={
-                      <ProtectedRoute>
-                        <LibraryPage />
-                      </ProtectedRoute>
-                    }
+                    element={<LibraryPage />}
                   />
                   {/* 404 Not Found */}
                   <Route path="*" element={<NotFoundPage />} />

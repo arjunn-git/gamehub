@@ -35,7 +35,7 @@ export function PCDownloadsPage() {
   const [query, setQuery] = useState('');
   const [genre, setGenre] = useState('All');
   const [osFilter, setOsFilter] = useState('All');
-  const [priceFilter, setPriceFilter] = useState('all');
+  const [priceFilter, setPriceFilter] = useState('free');
   const [sortBy, setSortBy] = useState('popular');
   const [selectedDownloadGame, setSelectedDownloadGame] = useState(null);
 

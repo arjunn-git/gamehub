@@ -1,3 +1,4 @@
+import { FavoriteGameButton } from '../components/game/FavoriteGameButton';
 import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import {
@@ -272,30 +273,16 @@ export function GameDetailPage() {
             </div>
 
             <div className="pt-2 border-t border-white/[0.08] space-y-3">
-              {/* Play in browser */}
-              {isBrowser && isAvailable && game.browserLaunchUrl && (
-                <a
-                  href={game.browserLaunchUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white text-hub-950 font-sans text-xs font-bold tracking-[0.14em] uppercase hover:bg-electric-cyan active:scale-[0.98] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan"
-                >
-                  <Globe className="w-4 h-4" />
-                  Play in Browser
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              )}
-
-              {/* Launch game page (browser embed) */}
               {isBrowser && isAvailable && game.browserLaunchUrl && (
                 <Link
                   to={`/play/${game.id}`}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-electric-cyan/10 border border-electric-cyan/30 text-electric-cyan font-sans text-xs font-bold tracking-[0.14em] uppercase hover:bg-electric-cyan/20 active:scale-[0.98] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white text-hub-950 text-xs font-bold uppercase hover:bg-electric-cyan transition-colors"
                 >
-                  <Globe className="w-4 h-4" />
-                  Launch in GAMEHUB
+                  <Globe className="w-4 h-4" /> Play in Browser
                 </Link>
               )}
+
+              <FavoriteGameButton key={game.id} gameId={game.id} />
 
               {/* PC Download */}
               {isPC && isAvailable && game.downloadInfo?.downloadUrl && (
@@ -310,7 +297,12 @@ export function GameDetailPage() {
               )}
 
               {/* Cloud Gaming */}
-              {isCloud && (
+              {game.cloudInfo?.playUrl && (
+                <a href={game.cloudInfo.playUrl} target="_blank" rel="noopener noreferrer" className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-electric-violet/15 text-electric-violet text-xs font-bold uppercase hover:bg-electric-violet/25 transition-colors">
+                  <Cloud className="w-4 h-4" /> Stream on Xbox <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              )}
+              {isCloud && !game.cloudInfo?.playUrl && (
                 <div className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-electric-violet/10 border border-electric-violet/30 text-electric-violet font-sans text-xs font-semibold tracking-[0.14em] uppercase cursor-not-allowed opacity-70">
                   <Cloud className="w-4 h-4" />
                   Cloud Gaming · {game.cloudInfo?.eta ?? 'Coming Soon'}
@@ -344,7 +336,7 @@ export function GameDetailPage() {
         )}
 
         {/* ── Cloud Gaming specs ── */}
-        {isCloud && game.cloudInfo && (
+        {isCloud && game.cloudInfo?.resolution && (
           <section className="rounded-2xl border border-electric-violet/25 bg-electric-violet/[0.04] p-6 sm:p-8">
             <div className="flex items-center gap-3 mb-6">
               <Cloud className="w-5 h-5 text-electric-violet" />

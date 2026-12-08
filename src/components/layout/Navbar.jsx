@@ -5,10 +5,11 @@ import { scrollToSection } from '../../hooks/useSmoothScroll';
 import { useAuth } from '../../context/AuthContext';
 
 const NAV_LINKS = [
-  { label: 'Discover', to: '/', hash: '#discover' },
+  { label: 'Discover', to: '/' },
   { label: 'Games', to: '/games' },
   { label: 'PC Downloads', to: '/pc-downloads' },
   { label: 'Cloud Gaming', to: '/cloud-gaming' },
+  { label: 'Library', to: '/library' },
 ];
 
 export function Navbar() {

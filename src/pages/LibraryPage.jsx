@@ -7,23 +7,41 @@ import { GAMES, getGameById } from '../data/games';
 
 export function LibraryPage() {
   const { user } = useAuth();
+  return <LibraryContents key={user?.id ?? 'guest'} userId={user?.id} />;
+}
+
+function LibraryContents({ userId }) {
   const [favorites, setFavorites] = useState([]);
   const [recent, setRecent] = useState([]);
+  const [error, setError] = useState('');
 
   useEffect(() => {
-    if (!user?.id) return;
-    getFavorites(user.id).then(setFavorites).catch(() => {});
-    getRecentlyPlayed(user.id, 8).then(setRecent).catch(() => {});
-  }, [user?.id]);
+    let active = true;
+    Promise.all([getFavorites(userId), getRecentlyPlayed(userId, 8)])
+      .then(([saved, history]) => {
+        if (active) {
+          setFavorites(saved);
+          setRecent(history);
+        }
+      })
+      .catch(() => {
+        if (active) setError('Could not load your library.');
+      });
+    return () => { active = false; };
+  }, [userId]);
 
   const handleRemoveFav = async (gameId) => {
-    if (!user?.id) return;
-    await removeFavorite(user.id, gameId);
-    setFavorites((prev) => prev.filter((f) => f.game_id !== gameId));
+    try {
+      await removeFavorite(userId, gameId);
+      setFavorites((prev) => prev.filter((f) => f.game_id !== gameId));
+      setError('');
+    } catch {
+      setError('Could not remove this favourite.');
+    }
   };
 
   const browserGames = GAMES.filter((g) => g.platforms.includes('browser') && g.status === 'available');
-  const pcGames = GAMES.filter((g) => g.platforms.includes('pc') && g.status === 'available');
+  const pcGames = GAMES.filter((g) => g.downloadInfo && g.status === 'available' && !g.tags.includes('Paid'));
 
   return (
     <div className="min-h-screen bg-hub-950 text-hub-100 pt-32 pb-20 px-5 sm:px-10 lg:px-20">
@@ -35,6 +53,8 @@ export function LibraryPage() {
           <h1 className="font-display font-black text-4xl sm:text-6xl text-white uppercase">
             MY LIBRARY.
           </h1>
+          {!userId && <p className="mt-3 text-sm text-hub-300">Your guest library is saved in this browser.</p>}
+          {error && <p role="status" className="mt-3 text-sm text-rose-300">{error}</p>}
         </div>
 
         {/* Favourites */}

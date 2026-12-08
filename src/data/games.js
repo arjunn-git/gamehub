@@ -499,7 +499,7 @@ export const GAMES = [
     title: 'FORTNITE',
     shortTitle: 'Fortnite',
     genre: 'Battle Royale / Action',
-    categories: ['pc', 'action', 'shooting'],
+    categories: ['pc', 'cloud', 'action', 'shooting'],
     developer: 'Epic Games',
     publisher: 'Epic Games',
     releaseYear: 2017,
@@ -549,7 +549,11 @@ export const GAMES = [
       },
     },
 
-    cloudInfo: null,
+    cloudInfo: {
+      status: 'live',
+      provider: 'Xbox Cloud Gaming',
+      playUrl: 'https://www.xbox.com/en-US/play/games/fortnite/BT5P2X999VH2',
+    },
   },
 
   {

@@ -227,7 +227,7 @@ export function GamesPage() {
   const [query, setQuery] = useState('');
 
   const results = useMemo(
-    () => filterGames({ categoryId, platformId, query, sortId }),
+    () => filterGames({ categoryId, platformId, query, sortId }).filter((game) => game.status === 'available'),
     [categoryId, platformId, query, sortId]
   );
 
@@ -257,7 +257,7 @@ export function GamesPage() {
             ALL TITLES.
           </h1>
           <p className="mt-4 text-sm sm:text-lg text-hub-300 font-sans font-light max-w-2xl">
-            Browser games, authorized PC downloads, and upcoming cloud-streamed worlds — all in one catalogue.
+            Play in your browser, find official PC downloads, or stream through a cloud gaming provider.
           </p>
         </div>
       </div>
