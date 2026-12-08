@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
-import { ArrowRight, Compass } from 'lucide-react';
+import { ArrowRight, Compass, Users } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { gsap } from '../animations/gsapConfig';
 import { CLIP_PATHS } from '../animations/transitions';
 import { useGSAPAnimation } from '../hooks/useGSAPAnimation';
@@ -84,7 +85,7 @@ export function HeroSection() {
         </h1>
 
         <p className="hero-sub mt-5 sm:mt-8 text-base sm:text-2xl font-sans font-light tracking-wide text-hub-200/90 max-w-xl">
-          Discover. Play. Experience.
+          Play free 3D browser games or invite a friend to a live match.
         </p>
 
         {/* Action Buttons */}
@@ -106,6 +107,14 @@ export function HeroSection() {
             <Compass className="w-4 h-4 text-electric-violet transition-transform duration-500 group-hover:rotate-45" />
             <span>DISCOVER THE UNIVERSE</span>
           </a>
+
+          <Link
+            to="/multiplayer"
+            className="hero-cta inline-flex items-center justify-center gap-3 px-7 py-4 rounded-full bg-white/[0.06] backdrop-blur-md border border-white/15 text-white font-sans text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase hover:border-electric-cyan/60 hover:bg-white/[0.1] transition-colors focus-visible:ring-2 focus-visible:ring-electric-cyan"
+          >
+            <Users className="w-4 h-4" />
+            <span>Play with a friend</span>
+          </Link>
         </div>
       </div>
 

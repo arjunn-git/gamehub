@@ -5,6 +5,7 @@ import { lazy } from 'react';
  * Guarantees code-splitting and clean lifecycle teardown.
  */
 export const EMBEDDED_GAMES = {
+  'prism-run': lazy(() => import('./PrismRunGame')),
   'neon-pursuit': lazy(() => import('./NeonPursuitGame')),
   'aether-drift-micro': lazy(() => import('./RacingGame')),
   'void-runner': lazy(() => import('./PlatformerGame')),

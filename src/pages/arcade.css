@@ -4,16 +4,13 @@
   color: #f6f8fd;
 }
 .arcade-shell { width: min(100% - 3rem, 1280px); margin-inline: auto; }
-.arcade-hero { position: relative; isolation: isolate; display: grid; align-items: end; min-height: min(710px, 88svh); overflow: hidden; }
-.arcade-hero-art, .arcade-hero::after { position: absolute; inset: 0; width: 100%; height: 100%; }
-.arcade-hero-art { z-index: -2; object-fit: cover; object-position: 66% center; }
-.arcade-hero::after { content: ''; z-index: -1; background: linear-gradient(90deg, #0b0d12 2%, #0b0d12e6 28%, #0b0d1220 88%), linear-gradient(0deg, #0b0d12 0%, transparent 42%); }
-.arcade-hero-content { padding-block: 8rem 4.5rem; }
+.arcade-cinematic {
+  position: relative;
+  background: radial-gradient(ellipse at 70% 33%, #142739 0%, #0b101b 43%, #080a12 74%);
+}
+.arcade-catalogue { position: relative; z-index: 1; background: #0b0d12; padding-top: clamp(1.5rem, 4vw, 4rem); }
+.arcade-catalogue #games { scroll-margin-top: 6rem; }
 .arcade-kicker { color: var(--arcade-accent); display: flex; align-items: center; gap: 0.6rem; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.15em; }
-.arcade-hero h1 { font: 900 clamp(3.6rem, 9vw, 8rem)/0.92 var(--font-display, sans-serif); letter-spacing: -0.07em; margin: 1rem 0; }
-.arcade-hero-line { display: block; }
-.arcade-hero h1 em { color: var(--arcade-accent); font-style: normal; }
-.arcade-hero-content > p:not(.arcade-kicker) { max-width: 32rem; color: #d1d8e6; font-size: 1.08rem; line-height: 1.6; }
 .arcade-actions { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .arcade-primary, .arcade-secondary { display: inline-flex; align-items: center; gap: .55rem; border-radius: .55rem; padding: .8rem 1rem; font-weight: 800; transition: transform 180ms, background 180ms; }
 .arcade-primary { background: var(--arcade-accent); color: #10170c; }
@@ -41,12 +38,8 @@
 .arcade-modes svg { color: var(--arcade-accent); }
 .arcade-mode-arrow { position: absolute; top: 1.3rem; right: 1rem; }
 @keyframes arcade-enter { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-.arcade-published { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 760px) {
   .arcade-shell { width: min(100% - 2rem, 1280px); }
-  .arcade-hero { min-height: 600px; }
-  .arcade-hero::after { background: linear-gradient(0deg, #0b0d12 5%, #0b0d12df 36%, #0b0d1228 100%); }
-  .arcade-hero-content { padding-bottom: 2.5rem; }
   .arcade-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
   .arcade-modes { grid-template-columns: 1fr; }
 }

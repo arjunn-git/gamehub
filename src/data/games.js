@@ -54,6 +54,33 @@ export const GAMES = [
   // ── FLAGSHIP 3D BROWSER GAME ───────────────────────────────────────────────
 
   {
+    id: 'prism-run',
+    title: 'PRISM RUN',
+    shortTitle: 'Prism Run',
+    genre: '3D Hovercraft Time Trial',
+    categories: ['browser', 'racing', 'action', 'indie'],
+    developer: 'GAMEHUB',
+    publisher: 'GAMEHUB',
+    releaseYear: 2026,
+    rating: null,
+    status: 'available',
+    platforms: ['browser'],
+    gameType: 'browser',
+    accent: '#a8ff72',
+    secondaryAccent: '#38dcff',
+    artStyle: 'velocity',
+    media: { banner: `${BASE}images/games/prism-run.jpg`, source: 'GAMEHUB Gameplay' },
+    tagline: 'Pilot a hovercraft through a neon slalom and beat your best run.',
+    description: 'Switch lanes to clear eighteen gates in a 3D hovercraft time trial. Boost for a faster time, but leave enough room to line up the next gate. Your best run is saved in this browser.',
+    browserLaunchUrl: '/play/prism-run',
+    launchType: 'embedded',
+    controls: ['Left / Right or A / D to switch lanes', 'Hold Space to boost', 'Use the on-screen buttons on touch devices'],
+    screenshots: [],
+    tags: ['Free', '3D Racing', 'Time Trial'],
+    features: ['18-Gate Course', 'Personal Best', 'Keyboard and Touch Controls'],
+  },
+
+  {
     id: 'neon-pursuit',
     title: 'NEON PURSUIT',
     shortTitle: 'Neon Pursuit',
