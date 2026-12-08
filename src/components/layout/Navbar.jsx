@@ -7,6 +7,7 @@ import { useAuth } from '../../context/AuthContext';
 const NAV_LINKS = [
   { label: 'Discover', to: '/' },
   { label: 'Games', to: '/games' },
+  { label: 'Multiplayer', to: '/multiplayer' },
   { label: 'PC Downloads', to: '/pc-downloads' },
   { label: 'Cloud Gaming', to: '/cloud-gaming' },
   { label: 'Library', to: '/library' },

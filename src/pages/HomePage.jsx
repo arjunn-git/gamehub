@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, Cloud, Download, Gamepad2, Play } from 'lucide-react';
+import { Link, Navigate, useSearchParams } from 'react-router-dom';
+import { ArrowRight, BookOpen, Cloud, Download, Gamepad2, Play, Users } from 'lucide-react';
 import { SEOHead } from '../components/seo/SEOHead';
 import { GAMES, getGameById } from '../data/games';
 import { FooterSection } from '../sections/FooterSection';
@@ -14,18 +14,22 @@ const modes = [
 ];
 
 export function HomePage() {
+  const [search] = useSearchParams();
+  const arena = search.get('arena');
+  if (arena && /^[a-f0-9]{32}$/.test(arena)) return <Navigate to={`/multiplayer?room=${arena}`} replace />;
+
   return (
     <div className="arcade-home">
-      <SEOHead title="Free Arcade & PC Games" description="Play free browser games, find official PC downloads, and discover cloud gaming on GAMEHUB." path="/" />
+      <SEOHead title="Free Arcade & PC Games" description="Play multiplayer with friends, launch free browser games, and find official PC downloads on GAMEHUB." path="/" />
       <section className="arcade-hero">
         <img className="arcade-hero-art" src={featured.media.banner} alt="" fetchPriority="high" />
         <div className="arcade-shell arcade-hero-content">
           <p className="arcade-kicker"><Gamepad2 size={18} /> FREE BROWSER ARCADE</p>
           <h1>Play without<br /><em>the wait.</em></h1>
-          <p>Race through neon circuits, break through orbital defences, and discover your next free game.</p>
+          <p>Challenge a friend in Pulse Grid or jump straight into a free browser game.</p>
           <div className="arcade-actions">
-            <Link className="arcade-primary" to={`/play/${featured.id}`}><Play size={17} fill="currentColor" /> Play {featured.shortTitle}</Link>
-            <Link className="arcade-secondary" to="/games">Browse games <ArrowRight size={17} /></Link>
+            <Link className="arcade-primary" to="/multiplayer"><Users size={17} /> Play with a friend</Link>
+            <Link className="arcade-secondary" to={`/play/${featured.id}`}><Play size={17} /> Play {featured.shortTitle}</Link>
           </div>
         </div>
       </section>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { ProtectedRoute } from './components/auth/ProtectedRoute';
@@ -15,6 +15,8 @@ import { LibraryPage } from './pages/LibraryPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { CategoryLandingPage } from './pages/CategoryLandingPage';
 
+const MultiplayerPage = lazy(() => import('./pages/MultiplayerPage'));
+
 export default function App() {
   return (
     <AuthProvider>
@@ -30,6 +32,11 @@ export default function App() {
               <Layout>
                 <Routes>
                   <Route index element={<HomePage />} />
+                  <Route path="multiplayer" element={
+                    <Suspense fallback={<p className="pt-32 text-center text-hub-200" role="status">Opening multiplayer…</p>}>
+                      <MultiplayerPage />
+                    </Suspense>
+                  } />
                   <Route path="games" element={<GamesPage />} />
                   <Route path="games/:gameId" element={<GameDetailPage />} />
                   <Route path="pc-downloads" element={<PCDownloadsPage />} />
