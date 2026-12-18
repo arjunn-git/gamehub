@@ -1,73 +1,50 @@
-import { useEffect, useRef } from 'react';
-import Lenis from 'lenis';
-import { gsap, ScrollTrigger } from '../animations/gsapConfig';
+import { useEffect } from 'react';
 
 let activeLenis = null;
 
-/**
- * Smoothly scrolls to a CSS selector or element ID using Lenis when active,
- * falling back to native scrollIntoView (respecting prefers-reduced-motion).
- */
 export function scrollToSection(target) {
-  if (typeof window === 'undefined' || !target) return;
-  const el = typeof target === 'string' ? document.querySelector(target) : target;
-  if (!el) return;
+  const element = typeof target === 'string' ? document.querySelector(target) : target;
+  if (!element) return;
 
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (activeLenis && !prefersReducedMotion) {
-    activeLenis.scrollTo(el, { duration: 1.15 });
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (activeLenis && !reducedMotion) {
+    activeLenis.scrollTo(element, { duration: 1.15 });
     return;
   }
-
-  el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+  element.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'start' });
 }
 
-/**
- * Initializes and orchestrates Lenis smooth scrolling with GSAP's ScrollTrigger ticker.
- * Guarantees zero scroll jitter, synced updates, and clean lifecycle unmounting.
- */
-export function useSmoothScroll({ enabled = true } = {}) {
-  const lenisRef = useRef(null);
-
+export function useSmoothScroll() {
   useEffect(() => {
-    if (!enabled || typeof window === 'undefined') return;
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
-      return;
-    }
-
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.5,
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let disposed = false;
+    let cleanup;
+    Promise.all([import('lenis'), import('../animations/gsapConfig')]).then(([{ default: Lenis }, { gsap, ScrollTrigger }]) => {
+      if (disposed) return;
+      const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: 'vertical',
+        gestureOrientation: 'vertical',
+        smoothWheel: true,
+        wheelMultiplier: 0.9,
+        touchMultiplier: 1.4,
+      });
+      activeLenis = lenis;
+      lenis.on('scroll', ScrollTrigger.update);
+      const tick = (time) => lenis.raf(time * 1000);
+      gsap.ticker.add(tick);
+      cleanup = () => {
+        gsap.ticker.remove(tick);
+        lenis.destroy();
+        if (activeLenis === lenis) activeLenis = null;
+      };
+    }).catch(() => {
+      // Native scrolling remains available when the optional animation bundle fails to load.
     });
-
-    lenisRef.current = lenis;
-    activeLenis = lenis;
-
-    lenis.on('scroll', ScrollTrigger.update);
-
-    const tickerCallback = (time) => {
-      lenis.raf(time * 1000);
-    };
-
-    gsap.ticker.add(tickerCallback);
-    gsap.ticker.lagSmoothing(0);
-
     return () => {
-      gsap.ticker.remove(tickerCallback);
-      lenis.destroy();
-      lenisRef.current = null;
-      if (activeLenis === lenis) {
-        activeLenis = null;
-      }
+      disposed = true;
+      cleanup?.();
     };
-  }, [enabled]);
-
-  return lenisRef;
+  }, []);
 }

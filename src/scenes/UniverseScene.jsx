@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { SceneCanvas } from './SceneCanvas';
@@ -380,7 +380,9 @@ function UniverseRig({ scrollProgressRef, isReducedMotion, isMobile }) {
     // Subtle mouse parallax on desktop only (prevents touch jitter on mobile)
     const mx = isReducedMotion || isMobile ? 0 : state.pointer.x * 0.65;
     const my = isReducedMotion || isMobile ? 0 : state.pointer.y * 0.35;
-    pointerTarget.current.lerp(new THREE.Vector2(mx, my), 1 - Math.exp(-delta * 3));
+    const smoothing = 1 - Math.exp(-delta * 3);
+    pointerTarget.current.x = THREE.MathUtils.lerp(pointerTarget.current.x, mx, smoothing);
+    pointerTarget.current.y = THREE.MathUtils.lerp(pointerTarget.current.y, my, smoothing);
 
     // Camera flies from World 1 through the Orbital Ring into World 2
     const startZ = isMobile ? 12.5 : 10;
@@ -424,6 +426,19 @@ function UniverseRig({ scrollProgressRef, isReducedMotion, isMobile }) {
   );
 }
 
+function MobileFrameBudget() {
+  const invalidate = useThree((state) => state.invalidate);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (document.visibilityState === 'visible') invalidate();
+    }, 1000 / 28);
+    return () => clearInterval(interval);
+  }, [invalidate]);
+
+  return null;
+}
+
 /**
  * Full-bleed Fixed 3D Environment Layer.
  * Driven smoothly by scrollProgressRef without causing React re-renders.
@@ -436,8 +451,10 @@ export function UniverseScene({ scrollProgressRef }) {
     <div aria-hidden="true" className="fixed inset-0 z-0 pointer-events-none">
       <SceneCanvas
         camera={{ position: [0, 1.6, isMobile ? 12.5 : 10], fov: isMobile ? 58 : 50 }}
-        frameloop={isReducedMotion ? 'demand' : 'always'}
+        frameloop={isReducedMotion || isMobile ? 'demand' : 'always'}
+        pixelRatio={isMobile ? 0.85 : undefined}
       >
+        {isMobile && !isReducedMotion && <MobileFrameBudget />}
         <UniverseRig
           scrollProgressRef={scrollProgressRef}
           isReducedMotion={isReducedMotion}

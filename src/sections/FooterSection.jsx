@@ -47,7 +47,7 @@ export function FooterSection() {
           </Link>
         </nav>
 
-        <p className="text-xs text-hub-500 font-sans">
+        <p className="text-xs text-hub-300 font-sans">
           © 2026 GAMEHUB. All rights reserved.
         </p>
       </div>

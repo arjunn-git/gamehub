@@ -150,6 +150,7 @@ export function GameDetailPage() {
             <h1 className="font-display font-black text-3xl sm:text-5xl lg:text-6xl tracking-tight text-white uppercase leading-tight">
               {game.title}
             </h1>
+            {game.media?.illustrative && <p className="mt-2 text-sm text-hub-300">Illustrative artwork</p>}
           </div>
         </div>
       </div>
