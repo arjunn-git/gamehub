@@ -48,6 +48,8 @@ function RatingChip({ rating }) {
 }
 
 // ── Single Game Card ─────────────────────────────────────────────────────────
+const PAGE_SIZE = 18;
+
 function GameCard({ game }) {
   return (
     <Link
@@ -225,6 +227,7 @@ export function GamesPage() {
   const [platformId, setPlatformId] = useState('all');
   const [sortId, setSortId] = useState('featured');
   const [query, setQuery] = useState('');
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const results = useMemo(
     () => filterGames({ categoryId, platformId, query, sortId }).filter((game) => game.status === 'available'),
@@ -232,6 +235,7 @@ export function GamesPage() {
   );
 
   const handleCategoryChange = useCallback((id) => {
+    setVisibleCount(PAGE_SIZE);
     setCategoryId(id);
     // Auto-sync platform filter for convenience
     if (id === 'browser') setPlatformId('browser');
@@ -267,11 +271,11 @@ export function GamesPage() {
         categoryId={categoryId}
         setCategoryId={handleCategoryChange}
         platformId={platformId}
-        setPlatformId={setPlatformId}
+        setPlatformId={(value) => { setPlatformId(value); setVisibleCount(PAGE_SIZE); }}
         sortId={sortId}
-        setSortId={setSortId}
+        setSortId={(value) => { setSortId(value); setVisibleCount(PAGE_SIZE); }}
         query={query}
-        setQuery={setQuery}
+        setQuery={(value) => { setQuery(value); setVisibleCount(PAGE_SIZE); }}
         totalCount={results.length}
       />
 
@@ -284,11 +288,26 @@ export function GamesPage() {
             <p className="text-sm mt-2">Try adjusting your filters or search term.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
-            {results.map((game) => (
-              <GameCard key={game.id} game={game} />
-            ))}
-          </div>
+          <>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
+              {results.slice(0, visibleCount).map((game) => (
+                <GameCard key={game.id} game={game} />
+              ))}
+            </div>
+            {results.length > PAGE_SIZE && (
+              <div className="mt-8 flex flex-col items-center gap-4">
+                <p role="status" className="text-sm text-hub-300">
+                  Showing {Math.min(visibleCount, results.length)} of {results.length} games
+                </p>
+                {visibleCount < results.length && (
+                  <button type="button" onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+                    className="rounded-full border border-white/20 px-6 py-3 text-sm font-bold hover:border-electric-cyan focus-visible:outline-electric-cyan">
+                    Show more games
+                  </button>
+                )}
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>

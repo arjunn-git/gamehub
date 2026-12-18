@@ -3,52 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, ArrowLeft } from 'lucide-react';
 import { GAMES } from '../data/games';
 import { GameArtBackdrop } from '../components/game/GameArtBackdrop';
-import { SEOHead } from '../components/seo/SEOHead';
-
-const LANDING_CONFIGS = {
-  'free-browser-games': {
-    title: 'Free Browser Games',
-    eyebrow: 'Instant Play · Zero Install',
-    description:
-      'Play verified HTML5 and WebGL browser games instantly on desktop or mobile with zero downloads.',
-    filter: (g) => g.platforms.includes('browser') && g.status === 'available',
-  },
-  'online-racing-games': {
-    title: 'Online Racing Games',
-    eyebrow: 'High-Speed Tracks',
-    description:
-      'Discover arcade and street racing games playable in your browser or available for PC download.',
-    filter: (g) => g.categories.includes('racing'),
-  },
-  'online-puzzle-games': {
-    title: 'Online Puzzle Games',
-    eyebrow: 'Logic & Strategy',
-    description:
-      'Challenge your mind with classic and modern puzzle games built for instant browser play.',
-    filter: (g) => g.categories.includes('strategy') || g.genre.toLowerCase().includes('puzzle'),
-  },
-  'free-arcade-games': {
-    title: 'Free Arcade Games',
-    eyebrow: 'Classic & Neon Action',
-    description:
-      'Jump into fast-paced arcade and space shooter titles directly in your browser.',
-    filter: (g) => g.categories.includes('action') && g.platforms.includes('browser'),
-  },
-  'free-pc-games': {
-    title: 'Free PC Games',
-    eyebrow: 'Official Free-to-Play',
-    description:
-      'Explore authorized free-to-play PC games linked directly to official publisher storefronts.',
-    filter: (g) => g.platforms.includes('pc') && g.tags.includes('Free to Play'),
-  },
-  'new-indie-games': {
-    title: 'New Indie Games',
-    eyebrow: 'Independent Studios',
-    description:
-      'Curated indie games across browser and PC, highlighting original mechanics and handcrafted worlds.',
-    filter: (g) => g.categories.includes('indie'),
-  },
-};
+import { LANDING_CONFIGS } from '../data/landingPages';
 
 export function CategoryLandingPage({ slug }) {
   const config = LANDING_CONFIGS[slug] ?? LANDING_CONFIGS['free-browser-games'];
@@ -56,21 +11,6 @@ export function CategoryLandingPage({ slug }) {
 
   return (
     <div className="min-h-screen bg-hub-950 text-hub-100 pt-32 pb-20 px-5 sm:px-10 lg:px-20">
-      <SEOHead
-        title={config.title}
-        description={config.description}
-        path={`/${slug}`}
-        structuredData={[
-          {
-            '@context': 'https://schema.org',
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: '/' },
-              { '@type': 'ListItem', position: 2, name: config.title, item: `/${slug}` },
-            ],
-          },
-        ]}
-      />
 
       <div className="max-w-7xl mx-auto space-y-12">
         <div className="space-y-4">

@@ -1,4 +1,5 @@
-import { PUBLISHED_GAMES } from './publishedGames';
+import { LICENSED_GAMES } from './licensedGames.js';
+import { PUBLISHED_GAMES } from './publishedGames.js';
 
 /**
  * GAMEHUB Master Game Catalogue
@@ -19,6 +20,7 @@ import { PUBLISHED_GAMES } from './publishedGames';
 export const CATEGORIES = [
   { id: 'all',       label: 'All Games',    icon: '◈' },
   { id: 'browser',   label: 'Browser Games', icon: '⬡' },
+  { id: '3d', label: '3D Games', icon: '◆' },
   { id: 'action',    label: 'Action',       icon: '⚡' },
   { id: 'adventure', label: 'Adventure',    icon: '🗺' },
   { id: 'racing',    label: 'Racing',       icon: '◎' },
@@ -47,7 +49,28 @@ export const SORT_OPTIONS = [
 
 // ─── GAME CATALOGUE ────────────────────────────────────────────────────────────
 
-const BASE = import.meta.env.BASE_URL || '/';
+const BASE = import.meta.env?.BASE_URL || '/';
+
+function localArtwork(name, source, illustrative = false) {
+  const path = `${BASE}images/games/${name}`;
+  return {
+    banner: `${path}.webp`,
+    card: `${path}-768.webp`,
+    small: `${path}-384.webp`,
+    source,
+    illustrative,
+  };
+}
+
+function steamArtwork(appId, source) {
+  const path = `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${appId}`;
+  return {
+    banner: `${path}/library_hero.jpg`,
+    card: `${path}/capsule_616x353.jpg`,
+    fallback: `${path}/header.jpg`,
+    source,
+  };
+}
 
 export const GAMES = [
 
@@ -58,7 +81,7 @@ export const GAMES = [
     title: 'PRISM RUN',
     shortTitle: 'Prism Run',
     genre: '3D Hovercraft Time Trial',
-    categories: ['browser', 'racing', 'action', 'indie'],
+    categories: ['browser', '3d', 'racing', 'action', 'indie'],
     developer: 'GAMEHUB',
     publisher: 'GAMEHUB',
     releaseYear: 2026,
@@ -69,7 +92,7 @@ export const GAMES = [
     accent: '#a8ff72',
     secondaryAccent: '#38dcff',
     artStyle: 'velocity',
-    media: { banner: `${BASE}images/games/prism-run.jpg`, source: 'GAMEHUB Gameplay' },
+    media: localArtwork('prism-run', 'GameHub gameplay'),
     tagline: 'Pilot a hovercraft through a neon slalom and beat your best run.',
     description: 'Switch lanes to clear eighteen gates in a 3D hovercraft time trial. Boost for a faster time, but leave enough room to line up the next gate. Your best run is saved in this browser.',
     browserLaunchUrl: '/play/prism-run',
@@ -85,7 +108,7 @@ export const GAMES = [
     title: 'NEON PURSUIT',
     shortTitle: 'Neon Pursuit',
     genre: '3D Open-World Racing',
-    categories: ['browser', 'racing', 'action', 'indie'],
+    categories: ['browser', '3d', 'racing', 'action', 'indie'],
     developer: 'GAMEHUB Engine Lab',
     publisher: 'GAMEHUB',
     releaseYear: 2026,
@@ -96,12 +119,7 @@ export const GAMES = [
     accent: '#00f0ff',
     secondaryAccent: '#8b5cf6',
     artStyle: 'velocity',
-    media: {
-      banner: `${BASE}images/games/aether-drift-micro.jpg`,
-      cover: `${BASE}images/games/aether-drift-micro.jpg`,
-      source: 'GAMEHUB Engine Lab',
-      license: 'Original GAMEHUB 3D Build (MIT)',
-    },
+    media: localArtwork('neon-pursuit', 'GameHub key art'),
     tagline: 'Flagship 3D open-world street racer with real-time physics, traffic, and Web Audio engine synth.',
     description:
       'Drive an original cyber-sports coupe through a 3D neon metropolis. Features real-time vehicle physics, handbrake drifting, AI traffic, 6-checkpoint circuit racing, 3 camera views, gamepad support, and procedural Web Audio sound.',
@@ -141,12 +159,7 @@ export const GAMES = [
     accent: '#00f0ff',
     secondaryAccent: '#8b5cf6',
     artStyle: 'velocity',
-    media: {
-      banner: `${BASE}images/games/aether-drift-micro.jpg`,
-      cover: `${BASE}images/games/aether-drift-micro.jpg`,
-      source: 'GAMEHUB Originals',
-      license: 'Original GAMEHUB Asset (MIT)',
-    },
+    media: localArtwork('aether-drift-micro', 'GameHub key art'),
     tagline: 'High-speed neon lane-dodging racer built natively for instant browser play.',
     description:
       'Weave through escalating cyber-traffic at supersonic speeds. Original HTML5 Canvas build engineered for zero-latency keyboard and touch response.',
@@ -177,12 +190,7 @@ export const GAMES = [
     accent: '#00f0ff',
     secondaryAccent: '#0070f3',
     artStyle: 'orbital',
-    media: {
-      banner: `${BASE}images/games/void-runner.jpg`,
-      cover: `${BASE}images/games/void-runner.jpg`,
-      source: 'GAMEHUB Originals',
-      license: 'Original GAMEHUB Asset (MIT)',
-    },
+    media: localArtwork('void-runner', 'GameHub key art'),
     tagline: 'Leap across suspended obsidian platforms as velocity accelerates.',
     description:
       'An endless precision platformer set above the orbital abyss. Time your jumps across procedurally generated cyber-platforms.',
@@ -213,12 +221,7 @@ export const GAMES = [
     accent: '#8b5cf6',
     secondaryAccent: '#00f0ff',
     artStyle: 'horizon',
-    media: {
-      banner: `${BASE}images/games/orbital-breaker.jpg`,
-      cover: `${BASE}images/games/orbital-breaker.jpg`,
-      source: 'GAMEHUB Originals',
-      license: 'Original GAMEHUB Asset (MIT)',
-    },
+    media: localArtwork('orbital-breaker', 'GameHub key art'),
     tagline: 'Classic brick-breaker reimagined with neon physics and precision deflection.',
     description:
       'Deflect the plasma orb to shatter all orbital energy blocks. Supports smooth mouse tracking, keyboard arrows, and touch.',
@@ -249,12 +252,7 @@ export const GAMES = [
     accent: '#00f0ff',
     secondaryAccent: '#f43f5e',
     artStyle: 'orbital',
-    media: {
-      banner: `${BASE}images/games/starlight-vanguard.jpg`,
-      cover: `${BASE}images/games/starlight-vanguard.jpg`,
-      source: 'GAMEHUB Originals',
-      license: 'Original GAMEHUB Asset (MIT)',
-    },
+    media: localArtwork('starlight-vanguard', 'GameHub key art'),
     tagline: 'Defend the orbital perimeter against incoming crimson drone squadrons.',
     description:
       'Fast-paced vertical space shooter with auto-fire plasma cannons, escalating enemy waves, and responsive mouse/keyboard flight.',
@@ -289,12 +287,7 @@ export const GAMES = [
     accent: '#00f0ff',
     secondaryAccent: '#0070f3',
     artStyle: 'orbital',
-    media: {
-      banner: `${BASE}images/games/void-runner.jpg`,
-      cover: `${BASE}images/games/void-runner.jpg`,
-      source: 'GAMEHUB Originals',
-      license: 'Original GAMEHUB Asset (MIT)',
-    },
+    media: { banner: 'https://assets.krunker.io/promo/og_1200x630.jpg', source: 'FRVR' },
 
     // Content
     tagline: 'Pixel-art browser FPS with global competitive multiplayer.',
@@ -333,13 +326,14 @@ export const GAMES = [
     accent: '#39ff14',
     secondaryAccent: '#00f0ff',
     artStyle: 'velocity',
+    media: { banner: 'https://slither.io/s/fbthumb5.jpg', source: 'slither.io' },
 
     tagline: 'Control your glowing serpent in this addictive multiplayer arena.',
     description:
       'Slither.io is a massively multiplayer online arcade game. Control your serpent, consume glowing orbs to grow, and outmanoeuvre other players to become the longest snake on the server. Smooth browser performance, zero install.',
     screenshots: [],
 
-    browserLaunchUrl: 'https://slither.io',
+    browserLaunchUrl: 'https://slither.io/?a',
     launchType: 'external',
 
     tags: ['Multiplayer', 'Arcade', 'Casual', 'Free'],
@@ -367,6 +361,7 @@ export const GAMES = [
     accent: '#8b5cf6',
     secondaryAccent: '#f43f5e',
     artStyle: 'citadel',
+    media: localArtwork('diep', 'GameHub editorial illustration', true),
 
     tagline: 'Upgrade your tank and dominate the multiplayer arena.',
     description:
@@ -401,12 +396,7 @@ export const GAMES = [
     accent: '#f59e0b',
     secondaryAccent: '#8b5cf6',
     artStyle: 'horizon',
-    media: {
-      banner: `${BASE}images/games/2048.jpg`,
-      cover: `${BASE}images/games/2048.jpg`,
-      source: 'GAMEHUB Originals',
-      license: 'Original GAMEHUB Asset (MIT)',
-    },
+    media: localArtwork('2048', 'GameHub key art'),
 
     tagline: 'Slide the tiles and reach the legendary 2048 tile.',
     description:
@@ -443,6 +433,7 @@ export const GAMES = [
     accent: '#d4af37',
     secondaryAccent: '#6b7280',
     artStyle: 'citadel',
+    media: { banner: 'https://www.chess.com/bundles/web/images/social/share-play-online.49be68ce.png', source: 'Chess.com' },
 
     tagline: 'Play chess against AI or challenge players worldwide, right in your browser.',
     description:
@@ -479,12 +470,7 @@ export const GAMES = [
     accent: '#00f0ff',
     secondaryAccent: '#8b5cf6',
     artStyle: 'orbital',
-    media: {
-      banner: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/230410/header.jpg',
-      cover: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/230410/library_600x900_2x.jpg',
-      source: 'Official Steam Press / Store CDN (Digital Extremes)',
-      license: 'Official Publisher Promotional Artwork',
-    },
+    media: steamArtwork(230410, 'Digital Extremes / Steam'),
 
     tagline: 'Free-to-play sci-fi action RPG. Become a space ninja.',
     description:
@@ -543,6 +529,7 @@ export const GAMES = [
     accent: '#8b5cf6',
     secondaryAccent: '#f59e0b',
     artStyle: 'citadel',
+    media: { banner: 'https://cdn1.epicgames.com/offer/fn/FNBR_44-00_C8S1_KeyArt_FN_Logo_EGS_Launcher_Blade_2560x1440_2560x1440-f4c6b38e90f842e6a53b40fcd60c2f77', source: 'Epic Games' },
 
     tagline: 'The world\'s most popular battle royale. Free on Epic Games.',
     description:
@@ -605,12 +592,7 @@ export const GAMES = [
     accent: '#ff4a1c',
     secondaryAccent: '#8b5cf6',
     artStyle: 'horizon',
-    media: {
-      banner: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1172470/header.jpg',
-      cover: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1172470/library_600x900_2x.jpg',
-      source: 'Official Steam Press / Store CDN (Electronic Arts)',
-      license: 'Official Publisher Promotional Artwork',
-    },
+    media: steamArtwork(1172470, 'Electronic Arts / Steam'),
 
     tagline: 'Elite squad-based battle royale with class-based hero abilities.',
     description:
@@ -669,6 +651,7 @@ export const GAMES = [
     accent: '#8b5cf6',
     secondaryAccent: '#f43f5e',
     artStyle: 'citadel',
+    media: { banner: 'https://cdn1.epicgames.com/spt-assets/99dc46c68ea14324964a856d18dcac5b/genshin-impact-1hm6x.jpg', source: 'HoYoverse / Epic Games Store' },
 
     tagline: 'Breathtaking open-world action RPG with elemental combat. Free to play.',
     description:
@@ -727,12 +710,7 @@ export const GAMES = [
     accent: '#a78bfa',
     secondaryAccent: '#38bdf8',
     artStyle: 'citadel',
-    media: {
-      banner: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/367520/header.jpg',
-      cover: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/367520/library_600x900_2x.jpg',
-      source: 'Official Steam Press / Store CDN (Team Cherry)',
-      license: 'Official Publisher Promotional Artwork',
-    },
+    media: steamArtwork(367520, 'Team Cherry / Steam'),
 
     tagline: 'Award-winning underground adventure in a beautifully hand-drawn world.',
     description:
@@ -791,12 +769,7 @@ export const GAMES = [
     accent: '#00f0ff',
     secondaryAccent: '#ff4a1c',
     artStyle: 'velocity',
-    media: {
-      banner: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1846380/header.jpg',
-      cover: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1846380/library_600x900_2x.jpg',
-      source: 'Official Steam Press / Store CDN (Electronic Arts)',
-      license: 'Official Publisher Promotional Artwork',
-    },
+    media: steamArtwork(1846380, 'Electronic Arts / Steam'),
 
     tagline: 'High-stakes street racing in a stylized open-world city.',
     description:
@@ -838,6 +811,7 @@ export const GAMES = [
   },
 
   ...PUBLISHED_GAMES,
+  ...LICENSED_GAMES,
 
   // ── CONCEPT / COMING-SOON CLOUD TITLES ─────────────────────────────────────
 
@@ -859,12 +833,7 @@ export const GAMES = [
     accent: '#00f0ff',
     secondaryAccent: '#0070f3',
     artStyle: 'orbital',
-    media: {
-      banner: `${BASE}images/games/void-runner.jpg`,
-      cover: `${BASE}images/games/void-runner.jpg`,
-      source: 'GAMEHUB Originals',
-      license: 'Original GAMEHUB Asset (MIT)',
-    },
+    media: null,
 
     tagline: 'Traverse an interconnected megacity where memory overclocking dictates reality.',
     description:

@@ -1,10 +1,11 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, BookOpen, Cloud, Download, Play } from 'lucide-react';
-import { SEOHead } from '../components/seo/SEOHead';
+import { GameArtBackdrop } from '../components/game/GameArtBackdrop';
 import { GAMES, getGameById } from '../data/games';
 import { PUBLISHED_GAMES } from '../data/publishedGames';
 import { gsap } from '../animations/gsapConfig';
+import { useSmoothScroll } from '../hooks/useSmoothScroll';
 import { useGSAPAnimation } from '../hooks/useGSAPAnimation';
 import { FooterSection } from '../sections/FooterSection';
 import { SceneBoundary } from '../scenes/SceneBoundary';
@@ -13,8 +14,9 @@ import { WorldTransitionSection } from '../sections/WorldTransitionSection';
 import './arcade.css';
 
 const UniverseScene = lazy(() => import('../scenes/UniverseScene').then(({ UniverseScene }) => ({ default: UniverseScene })));
-const featured = getGameById('aether-drift-micro');
-const webglGames = [...PUBLISHED_GAMES.filter((game) => game.launchType === 'publisher-embed'), getGameById('prism-run')];
+const webglGames = ['hexgl', 'the-aviator', 'prism-run']
+  .map(getGameById)
+  .concat(GAMES.filter((game) => game.launchType === 'licensed-build').slice(0, 3));
 const publisherListings = PUBLISHED_GAMES.filter((game) => game.launchType !== 'publisher-embed');
 const arcade = GAMES.filter((game) => game.launchType === 'embedded' && !webglGames.includes(game));
 const modes = [
@@ -31,10 +33,17 @@ export function HomePage() {
 }
 
 function ArcadeHome() {
+  useSmoothScroll();
   const scope = useRef(null);
   const cinematic = useRef(null);
   const scrollProgressRef = useRef(0);
   const [sceneVisible, setSceneVisible] = useState(true);
+  const [canvasReady, setCanvasReady] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setCanvasReady(true), 650);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setSceneVisible(entry.isIntersecting));
@@ -60,9 +69,8 @@ function ArcadeHome() {
 
   return (
     <div className="arcade-home" ref={scope}>
-      <SEOHead title="Free Arcade & PC Games" description="Play multiplayer with friends, launch free browser games, and find official PC downloads on GAMEHUB." path="/" />
       <div className="arcade-cinematic" ref={cinematic}>
-        {sceneVisible && (
+        {sceneVisible && canvasReady && (
           <SceneBoundary>
             <Suspense fallback={null}>
               <UniverseScene scrollProgressRef={scrollProgressRef} />
@@ -79,7 +87,7 @@ function ArcadeHome() {
         <section className="arcade-shell arcade-section" id="games" aria-labelledby="webgl-games">
           <div className="arcade-section-heading">
             <h2 id="webgl-games">3D browser games</h2>
-            <Link to="/games">Full catalogue <ArrowRight size={17} /></Link>
+            <Link to="/3d-browser-games">Browse 3D games <ArrowRight size={17} /></Link>
           </div>
           <div className="arcade-grid" data-scroll-grid>
             {webglGames.map((game) => (
@@ -105,8 +113,8 @@ function ArcadeHome() {
           </div>
           <div className="arcade-grid" data-scroll-grid>
             {arcade.map((game) => (
-              <Link key={game.id} to={`/play/${game.id}`} className="arcade-card" style={{ '--game-accent': game.accent }}>
-                <img src={game.media?.banner ?? featured.media.banner} alt="" loading="lazy" />
+              <Link key={game.id} to={`/play/${game.id}`} className="group arcade-card" style={{ '--game-accent': game.accent }}>
+                <GameArtBackdrop game={game} className="z-[-2]" shade={false} />
                 <div className="arcade-card-label">
                   <div><p>{game.genre}</p><h3>{game.shortTitle}</h3></div>
                   <Play size={20} />
@@ -133,13 +141,13 @@ function ArcadeHome() {
 }
 
 function PublishedCard({ game }) {
-  const playsInPage = ['publisher-embed', 'embedded'].includes(game.launchType);
+  const playsInPage = ['publisher-embed', 'embedded', 'licensed-build'].includes(game.launchType);
   const isConsole = Boolean(game.storeLinks);
   const to = isConsole ? `/games/${game.id}` : `/play/${game.id}`;
   const label = isConsole ? 'PS5 · Xbox Series X|S' : playsInPage ? 'Play here' : 'Publisher site';
   return (
-    <Link to={to} className="arcade-card" style={{ '--game-accent': game.accent }}>
-      <img src={game.media.banner} alt="" loading="lazy" />
+    <Link to={to} className="group arcade-card" style={{ '--game-accent': game.accent }}>
+      <GameArtBackdrop game={game} className="z-[-2]" shade={false} />
       <div className="arcade-card-label">
         <div><p>{label}</p><h3>{game.shortTitle}</h3></div>
         {playsInPage ? <Play size={20} /> : <ArrowUpRight size={20} />}

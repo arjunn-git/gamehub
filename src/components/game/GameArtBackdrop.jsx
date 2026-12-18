@@ -1,86 +1,70 @@
-import React, { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-/**
- * Reusable game artwork backdrop.
- * Renders official publisher artwork when available (with lazy loading & error fallback),
- * falling back cleanly to GAMEHUB's procedural atmospheric key-art.
- */
-export function GameArtBackdrop({ game, className = '', animate = true, priority = false }) {
-  const [imgError, setImgError] = useState(false);
-  const imageUrl = game?.media?.banner || game?.media?.cover || null;
+function Artwork({ sources, sizes, priority }) {
+  const [attempt, setAttempt] = useState(0);
+  const source = sources[attempt];
+  if (!source) return null;
+
+  return (
+    <img
+      key={source.url}
+      src={source.url}
+      srcSet={source.srcSet}
+      sizes={source.srcSet ? sizes : undefined}
+      alt=""
+      fetchPriority={priority ? 'high' : undefined}
+      decoding="async"
+      onError={() => setAttempt((index) => index + 1)}
+      className="absolute inset-0 h-full w-full object-cover"
+    />
+  );
+}
+
+export function GameArtBackdrop({
+  game,
+  className = '',
+  animate = true,
+  priority = false,
+  shade = true,
+  sizes = '(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 320px',
+}) {
+  const { media, accent, secondaryAccent } = game;
+  const backdrop = useRef(null);
+  const [visible, setVisible] = useState(() => priority || typeof IntersectionObserver === 'undefined');
+
+  useEffect(() => {
+    if (visible || priority || !media) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setVisible(true);
+      observer.disconnect();
+    }, { rootMargin: '300px 0px' });
+    observer.observe(backdrop.current);
+    return () => observer.disconnect();
+  }, [media, priority, visible]);
+
+  const primary = priority ? media?.banner : media?.card ?? media?.banner;
+  const candidates = [primary, media?.card, media?.fallback, media?.banner, media?.cover].filter(Boolean);
+  const sources = [...new Set(candidates)].map((url, index) => ({
+    url,
+    srcSet: !priority && index === 0 && media?.small && media?.card
+      ? `${media.small} 384w, ${media.card} 768w`
+      : undefined,
+  }));
 
   return (
     <div
-      aria-hidden={!imageUrl || imgError}
-      className={`absolute inset-0 overflow-hidden bg-hub-950 ${
-        animate ? 'transition-transform duration-700 ease-out group-hover:scale-[1.04]' : ''
-      } ${className}`}
+      ref={backdrop}
+      aria-hidden="true"
+      className={`absolute inset-0 overflow-hidden bg-hub-950 ${animate ? 'transition-transform duration-500 group-hover:scale-[1.04]' : ''} ${className}`}
+      style={{
+        backgroundImage: `radial-gradient(ellipse at 22% 18%, ${accent}55, transparent 65%), radial-gradient(ellipse at 80% 80%, ${secondaryAccent}40, transparent 70%)`,
+      }}
     >
-      {imageUrl && !imgError ? (
-        <img
-          src={imageUrl}
-          alt={`${game.title} — ${game.genre} official artwork`}
-          loading={priority ? 'eager' : 'lazy'}
-          decoding="async"
-          onError={() => setImgError(true)}
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-95"
-        />
-      ) : (
-        <>
-          <div
-            className="absolute -top-1/4 -right-1/4 w-[95%] h-[95%] rounded-full blur-[70px] opacity-60"
-            style={{ background: `radial-gradient(circle, ${game.accent} 0%, transparent 70%)` }}
-          />
-          <div
-            className="absolute -bottom-1/4 -left-1/4 w-[90%] h-[90%] rounded-full blur-[70px] opacity-50"
-            style={{ background: `radial-gradient(circle, ${game.secondaryAccent} 0%, transparent 70%)` }}
-          />
-
-          <svg
-            viewBox="0 0 600 400"
-            preserveAspectRatio="xMidYMid slice"
-            className="absolute inset-0 w-full h-full opacity-75"
-          >
-            <defs>
-              <linearGradient id={`gbg-${game.id}`} x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor={game.accent} stopOpacity="0.4" />
-                <stop offset="100%" stopColor={game.secondaryAccent} stopOpacity="0.05" />
-              </linearGradient>
-            </defs>
-
-            {game.artStyle === 'orbital' && (
-              <>
-                <circle cx="420" cy="150" r="95" fill="none" stroke={`url(#gbg-${game.id})`} strokeWidth="1.5" />
-                <circle cx="420" cy="150" r="135" fill="none" stroke={game.accent} strokeOpacity="0.18" strokeWidth="1" />
-                <path d="M0 320 L180 230 L340 280 L600 190 L600 400 L0 400 Z" fill="#030305" fillOpacity="0.85" />
-              </>
-            )}
-            {game.artStyle === 'citadel' && (
-              <>
-                <polygon points="360,40 430,240 290,240" fill={`url(#gbg-${game.id})`} />
-                <polygon points="460,90 520,270 400,270" fill={game.secondaryAccent} fillOpacity="0.18" />
-                <path d="M0 310 L220 250 L410 295 L600 220 L600 400 L0 400 Z" fill="#030305" fillOpacity="0.88" />
-              </>
-            )}
-            {game.artStyle === 'horizon' && (
-              <>
-                <ellipse cx="320" cy="210" rx="210" ry="42" fill="none" stroke={game.accent} strokeOpacity="0.35" strokeWidth="1.5" />
-                <circle cx="320" cy="180" r="56" fill={`url(#gbg-${game.id})`} />
-                <path d="M0 295 L600 295 L600 400 L0 400 Z" fill="#030305" fillOpacity="0.82" />
-              </>
-            )}
-            {game.artStyle === 'velocity' && (
-              <>
-                <path d="M-20 310 Q 240 160 620 120" fill="none" stroke={game.accent} strokeOpacity="0.45" strokeWidth="2" />
-                <path d="M-20 350 Q 260 210 620 180" fill="none" stroke={game.secondaryAccent} strokeOpacity="0.35" strokeWidth="1.5" />
-                <path d="M0 340 L600 260 L600 400 L0 400 Z" fill="#030305" fillOpacity="0.86" />
-              </>
-            )}
-          </svg>
-        </>
+      {(visible || priority) && sources.length > 0 && (
+        <Artwork key={candidates.join('|')} sources={sources} sizes={sizes} priority={priority} />
       )}
-
-      <div className="absolute inset-0 bg-gradient-to-t from-hub-950 via-hub-950/60 to-transparent" />
+      {shade && <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/10" />}
     </div>
   );
 }

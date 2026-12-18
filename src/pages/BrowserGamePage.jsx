@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { GAMES, getGameById } from '../data/games';
 import { EMBEDDED_GAMES } from '../games';
+import { LicensedGameFrame } from '../components/game/LicensedGameFrame';
 import { GameArtBackdrop } from '../components/game/GameArtBackdrop';
 import { useAuth } from '../context/AuthContext';
 import { recordRecentlyPlayed } from '../services/libraryService';
@@ -35,7 +36,9 @@ export function BrowserGamePage() {
   const EmbeddedComponent = Object.hasOwn(EMBEDDED_GAMES, gameId) ? EMBEDDED_GAMES[gameId] : null;
   const isEmbedded = game?.launchType === 'embedded' && Boolean(EmbeddedComponent);
   const isPublisherEmbed = game?.launchType === 'publisher-embed';
-  const playsInPage = isEmbedded || isPublisherEmbed;
+  const isLicensedBuild = game?.launchType === 'licensed-build';
+  const playsInPage = isEmbedded || isPublisherEmbed || isLicensedBuild;
+  const publisherUrl = game?.publisherUrl ?? game?.browserLaunchUrl;
 
   useEffect(() => {
     const onFsChange = () => setIsFullscreen(!!document.fullscreenElement);
@@ -137,9 +140,9 @@ export function BrowserGamePage() {
             <RefreshCw className="w-3.5 h-3.5" />
           </button>}
 
-          {!isEmbedded && game.browserLaunchUrl && (
+          {!isEmbedded && publisherUrl && (
             <a
-              href={game.browserLaunchUrl}
+              href={publisherUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center w-8 h-8 rounded-full bg-white/[0.06] border border-white/10 text-hub-200 hover:text-white transition-colors"
@@ -181,6 +184,8 @@ export function BrowserGamePage() {
           >
             <EmbeddedComponent key={sessionKey} />
           </Suspense>
+        ) : isLicensedBuild ? (
+          <LicensedGameFrame key={`${game.id}-${sessionKey}`} game={game} />
         ) : isPublisherEmbed ? (
           <iframe
             key={sessionKey}
@@ -198,7 +203,7 @@ export function BrowserGamePage() {
               <p className="text-hub-300">This game runs on {game.publisher}’s website.</p>
               {game.browserLaunchUrl && (
                 <a
-                  href={game.browserLaunchUrl}
+                  href={publisherUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => recordRecentlyPlayed(user?.id, game.id).catch(() => {})}
@@ -243,7 +248,10 @@ export function BrowserGamePage() {
             </p>
             <div className="pt-2 flex flex-wrap gap-4 text-xs font-mono text-hub-400">
               <span>Developer: {game.developer}</span>
-              {game.license && <span>License: {game.license}</span>}
+              {game.licenseUrl
+                ? <a className="underline hover:text-white" href={game.licenseUrl}>License: {game.license}</a>
+                : game.license && <span>License: {game.license}</span>}
+              {game.sourceUrl && <a className="underline hover:text-white" href={game.sourceUrl} target="_blank" rel="noopener noreferrer">Source code</a>}
             </div>
           </div>
         </div>

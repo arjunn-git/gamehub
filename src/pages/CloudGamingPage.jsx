@@ -1,13 +1,11 @@
 import { ArrowUpRight, Cloud, Gamepad2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getGameById } from '../data/games';
-import { SEOHead } from '../components/seo/SEOHead';
 
 export function CloudGamingPage() {
   const { provider, playUrl } = getGameById('fortnite').cloudInfo;
   return (
     <section className="arcade-home min-h-screen pt-32 pb-20">
-      <SEOHead title="Cloud Gaming" description="Stream Fortnite through Xbox Cloud Gaming in supported regions." path="/cloud-gaming" />
       <div className="arcade-shell max-w-5xl">
         <p className="arcade-kicker"><Cloud size={19} /> CLOUD GAMING</p>
         <h1 className="mt-3 text-5xl sm:text-7xl font-display font-black tracking-tight">Stream Fortnite</h1>
