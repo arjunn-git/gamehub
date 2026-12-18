@@ -18,7 +18,6 @@ import {
 import { getGameById, PLATFORMS } from '../data/games';
 import { GameArtBackdrop } from '../components/game/GameArtBackdrop';
 import { DownloadConfirmDialog } from '../components/game/DownloadConfirmDialog';
-import { SEOHead } from '../components/seo/SEOHead';
 
 // ── Status badge ─────────────────────────────────────────────────────────────
 function StatusBadge({ status }) {
@@ -120,35 +119,6 @@ export function GameDetailPage() {
 
   return (
     <div className="min-h-screen bg-hub-950 text-hub-100">
-      <SEOHead
-        title={`${game.title} — ${game.genre}`}
-        description={game.description}
-        path={`/games/${game.id}`}
-        image={game.media?.banner}
-        type="article"
-        keywords={`${game.title}, ${game.genre}, ${game.developer}, GAMEHUB`}
-        structuredData={[
-          {
-            '@context': 'https://schema.org',
-            '@type': 'VideoGame',
-            name: game.title,
-            description: game.description,
-            genre: game.genre,
-            author: { '@type': 'Organization', name: game.developer },
-            publisher: { '@type': 'Organization', name: game.publisher },
-            gamePlatform: game.platforms,
-          },
-          {
-            '@context': 'https://schema.org',
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: '/' },
-              { '@type': 'ListItem', position: 2, name: 'Games', item: '/games' },
-              { '@type': 'ListItem', position: 3, name: game.title, item: `/games/${game.id}` },
-            ],
-          },
-        ]}
-      />
       {/* ── Cinematic Banner ── */}
       <div className="relative h-[55vh] min-h-[380px] max-h-[560px] overflow-hidden">
         <GameArtBackdrop game={game} animate={false} priority />

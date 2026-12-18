@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, BookOpen, Cloud, Download, Play } from 'lucide-react';
-import { SEOHead } from '../components/seo/SEOHead';
 import { GAMES, getGameById } from '../data/games';
 import { PUBLISHED_GAMES } from '../data/publishedGames';
 import { gsap } from '../animations/gsapConfig';
@@ -60,7 +59,6 @@ function ArcadeHome() {
 
   return (
     <div className="arcade-home" ref={scope}>
-      <SEOHead title="Free Arcade & PC Games" description="Play multiplayer with friends, launch free browser games, and find official PC downloads on GAMEHUB." path="/" />
       <div className="arcade-cinematic" ref={cinematic}>
         {sceneVisible && (
           <SceneBoundary>

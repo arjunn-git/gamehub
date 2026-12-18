@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ArrowRight, Circle, Copy, LoaderCircle, Radio, Users, X } from 'lucide-react';
-import { SEOHead } from '../components/seo/SEOHead';
 import { BOARD_SIZE } from '../games/pulse-grid/rules';
 import { openRoom, parseRoomCode } from '../games/pulse-grid/room';
 import './multiplayer.css';
@@ -119,7 +118,6 @@ export default function MultiplayerPage() {
   const inLobby = ['lobby', 'error'].includes(room.status);
   return (
     <div className="arcade-home pulse-arena">
-      <SEOHead title="Pulse Grid Multiplayer" description="Invite a friend to a live Pulse Grid strategy duel on GAMEHUB." path="/multiplayer" />
       <div className="arcade-shell pulse-layout">
         <div className="pulse-intro">
           <p className="arcade-kicker"><Radio size={17} /> GAMEHUB MULTIPLAYER</p>

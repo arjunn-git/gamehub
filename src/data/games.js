@@ -1,4 +1,4 @@
-import { PUBLISHED_GAMES } from './publishedGames';
+import { PUBLISHED_GAMES } from './publishedGames.js';
 
 /**
  * GAMEHUB Master Game Catalogue
@@ -47,7 +47,7 @@ export const SORT_OPTIONS = [
 
 // ─── GAME CATALOGUE ────────────────────────────────────────────────────────────
 
-const BASE = import.meta.env.BASE_URL || '/';
+const BASE = import.meta.env?.BASE_URL || '/';
 
 export const GAMES = [
 
